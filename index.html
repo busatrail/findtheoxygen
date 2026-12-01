@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, unhurried, a mentor's study after dark.
-   IDEA: an old man's library — walnut panelling, oxblood leather spines, a brass nameplate.
-   PICTURE: full-bleed study scene; bookcases, banker's lamp glow, a cigar whose smoke rises.
+   IDEA: an old man's study — wingback leather chair, partners desk, walls of books, a brass nameplate.
+   PICTURE: full-bleed study scene; tufted chair behind the desk, banker's lamp, globe, cigar smoke rising.
    COLOUR and TYPE: walnut, oxblood, brass, parchment for reading. IM Fell English + Spectral.
    LAYOUT: scene with brass plaque, then the journal as a ledger with hanging dates, then about. */
 :root{color-scheme:dark;
@@ -35,19 +35,9 @@ nav ul a{color:var(--smoke);text-decoration:none;font-size:16px;padding:10px 0;d
 nav ul a:hover{color:var(--brass2)}
 
 /* hero */
-.hero{position:relative;height:clamp(460px,78vh,760px);overflow:hidden;border-bottom:6px solid #120a05}
+.hero{position:relative;height:clamp(480px,82vh,820px);overflow:hidden;border-bottom:6px solid #120a05}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.plaque{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:min(560px,88vw);text-align:center;
-  padding:26px 28px 22px;border-radius:6px;color:#2b1a0c;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.002 0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .05 1.4 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='600' height='200' filter='url(%23b)'/%3E%3C/svg%3E") center/cover,
-    radial-gradient(ellipse at 20% 110%,rgba(60,40,10,.35),transparent 55%),
-    linear-gradient(160deg,#e9cd88 0%,#c59a4e 38%,#94692b 62%,#cfa862 100%);
-  box-shadow:0 1px 0 #fff3c9 inset,0 -2px 0 #6f4f1d inset,inset 0 0 0 7px rgba(255,235,180,.12),inset 0 0 0 8px rgba(70,45,10,.45),0 18px 40px rgba(0,0,0,.6)}
-.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fff0c0,#7a5520);box-shadow:0 1px 1px rgba(0,0,0,.5)}
-.plaque::before{left:12px}.plaque::after{right:12px}
-.plaque h1{margin:0;font-size:clamp(36px,6.4vw,58px);text-shadow:0 1px 0 rgba(255,240,200,.6)}
-.plaque p{margin:8px 0 0;font-style:italic;font-size:17px;line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* sections */
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
@@ -99,8 +89,8 @@ footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:1
 @media(max-width:600px){
   .entry{grid-template-columns:1fr}.entry time{padding-top:0}
   .about .wrap{grid-template-columns:1fr}.seal{width:72px;height:72px}
-  .plaque{top:34%;padding:22px 20px 18px}.plaque p{font-size:15px}
   nav ul{gap:16px}
+  .hero{height:auto;aspect-ratio:3/4}
 }
 </style>
 </head>
@@ -112,102 +102,159 @@ footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:1
 
 <main id="home">
 <header class="hero" id="top">
-<svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<h1 class="sr">Find the Oxygen</h1>
+<p class="sr">Essays on work, money, family and getting your head above water.</p>
+<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
-    <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#1c110a"/><stop offset=".5" stop-color="#3a2317"/><stop offset="1" stop-color="#1c110a"/></linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43291b"/><stop offset="1" stop-color="#2a180f"/></linearGradient>
-    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a1c"/><stop offset=".08" stop-color="#3e1c12"/><stop offset="1" stop-color="#1a0b06"/></linearGradient>
-    <linearGradient id="case" x1="0" x2="1"><stop offset="0" stop-color="#1e120b"/><stop offset=".5" stop-color="#2e1b11"/><stop offset="1" stop-color="#1a0f09"/></linearGradient>
-    <radialGradient id="glow" cx="560" cy="470" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f4c57a" stop-opacity=".42"/><stop offset=".45" stop-color="#c98a3c" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#24150d"/><stop offset=".5" stop-color="#4a2c1b"/><stop offset="1" stop-color="#24150d"/></linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a170d"/><stop offset="1" stop-color="#1a0d07"/></linearGradient>
+    <linearGradient id="stile" x1="0" x2="1"><stop offset="0" stop-color="#5a3420"/><stop offset=".4" stop-color="#3e2215"/><stop offset="1" stop-color="#221208"/></linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3e26"/><stop offset=".25" stop-color="#43251a"/><stop offset="1" stop-color="#24120a"/></linearGradient>
+    <linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#ffe9c8" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="bayShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="brassP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d690"/><stop offset=".35" stop-color="#c79c4f"/><stop offset=".6" stop-color="#9a7030"/><stop offset="1" stop-color="#d6b066"/></linearGradient>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#6e4b1a"/><stop offset=".4" stop-color="#f0d28c"/><stop offset=".65" stop-color="#b88a3e"/><stop offset="1" stop-color="#5e3f14"/></linearGradient>
+    <!-- leather chair -->
+    <linearGradient id="hide" x1="0" x2="1"><stop offset="0" stop-color="#2c0805"/><stop offset=".22" stop-color="#6e221b"/><stop offset=".42" stop-color="#8c3427"/><stop offset=".7" stop-color="#5a1a14"/><stop offset="1" stop-color="#260705"/></linearGradient>
+    <linearGradient id="hideIn" x1="0" x2="1"><stop offset="0" stop-color="#3c0d09"/><stop offset=".35" stop-color="#6a1f18"/><stop offset=".65" stop-color="#561811"/><stop offset="1" stop-color="#300906"/></linearGradient>
+    <linearGradient id="wingL" x1="0" x2="1"><stop offset="0" stop-color="#2a0705"/><stop offset="1" stop-color="#6a2019"/></linearGradient>
+    <linearGradient id="wingR" x1="0" x2="1"><stop offset="0" stop-color="#4e1712"/><stop offset="1" stop-color="#1e0503"/></linearGradient>
+    <linearGradient id="lowShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="puff" cx=".42" cy=".38" r=".65"><stop offset="0" stop-color="#ffcfb0" stop-opacity=".2"/><stop offset=".55" stop-color="#ffcfb0" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+    <clipPath id="backIn"><path d="M594 560 L594 326 Q594 266 720 258 Q846 266 846 326 L846 560Z"/></clipPath>
+    <!-- desk -->
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e140b"/><stop offset="1" stop-color="#4a2416"/></linearGradient>
+    <linearGradient id="deskFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1b10"/><stop offset="1" stop-color="#160804"/></linearGradient>
+    <linearGradient id="inset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16291f"/><stop offset="1" stop-color="#25443a"/></linearGradient>
+    <linearGradient id="drw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2516"/><stop offset="1" stop-color="#2c140b"/></linearGradient>
+    <!-- lamp, globe, light -->
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a69"/><stop offset=".55" stop-color="#1d5a40"/><stop offset="1" stop-color="#0c2e20"/></linearGradient>
+    <radialGradient id="glow" cx="470" cy="500" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffcf88" stop-opacity=".38"/><stop offset=".4" stop-color="#d0903f" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pool" cx="470" cy="575" r="230" gradientTransform="translate(0 460) scale(1 .2)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe0a8" stop-opacity=".45"/><stop offset="1" stop-color="#ffe0a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sea" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5b7b70"/><stop offset="1" stop-color="#1f3631"/></radialGradient>
+    <radialGradient id="orb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+    <clipPath id="ball"><circle cx="0" cy="0" r="58"/></clipPath>
     <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
-    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a52"/><stop offset="1" stop-color="#123628"/></linearGradient>
-    <linearGradient id="brassg" x1="0" x2="1"><stop offset="0" stop-color="#7a5520"/><stop offset=".45" stop-color="#e6c787"/><stop offset="1" stop-color="#7a5520"/></linearGradient>
     <filter id="blur"><feGaussianBlur stdDeviation="2.4"/></filter>
-    <!-- wood grain, running vertically (panels, cases) and horizontally (desk); clipped to the shape it's applied to -->
-    <filter id="grainV"><feTurbulence type="fractalNoise" baseFrequency="0.22 0.0045" numOctaves="4" seed="3" result="n"/>
-      <feColorMatrix in="n" result="d" values="0 0 0 0 .05 0 0 0 0 .025 0 0 0 0 .01 2.6 0 0 0 -1.15"/>
-      <feColorMatrix in="n" result="l" values="0 0 0 0 .62 0 0 0 0 .38 0 0 0 0 .2 -2.2 0 0 0 .8"/>
-      <feMerge result="m"><feMergeNode in="d"/><feMergeNode in="l"/></feMerge>
-      <feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
-    <filter id="grainH"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.16" numOctaves="4" seed="9" result="n"/>
-      <feColorMatrix in="n" result="d" values="0 0 0 0 .04 0 0 0 0 .015 0 0 0 0 .01 2.6 0 0 0 -1.1"/>
-      <feColorMatrix in="n" result="l" values="0 0 0 0 .7 0 0 0 0 .34 0 0 0 0 .2 -2.4 0 0 0 .85"/>
-      <feMerge result="m"><feMergeNode in="d"/><feMergeNode in="l"/></feMerge>
-      <feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
-    <!-- pebbled leather and scuffs on the book spines -->
-    <filter id="leather"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
-      <feColorMatrix in="n" result="d" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.55"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="3" seed="11" result="s"/>
-      <feColorMatrix in="s" result="w" values="0 0 0 0 .75 0 0 0 0 .62 0 0 0 0 .48 -2.2 0 0 0 .78"/>
-      <feMerge result="m"><feMergeNode in="d"/><feMergeNode in="w"/></feMerge>
-      <feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
-    <filter id="film" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2"/>
-      <feColorMatrix values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1"/></filter>
-    <linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".28" stop-color="#ffe9c8" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient>
-    <linearGradient id="bayShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-    <radialGradient id="pool" cx="540" cy="600" r="300" gradientTransform="translate(0 480) scale(1 .2)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <g id="drawer">
+      <rect width="200" height="48" rx="2" fill="url(#drw)" stroke="#120703" stroke-width="2"/>
+      <path d="M3 45V3H197" fill="none" stroke="#7a4630" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M197 3V45H3" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+      <circle cx="84" cy="22" r="3.5" fill="url(#brass)"/><circle cx="116" cy="22" r="3.5" fill="url(#brass)"/>
+      <path d="M84 24 Q100 38 116 24" fill="none" stroke="url(#brass)" stroke-width="3"/>
+    </g>
   </defs>
-  <rect width="1440" height="720" fill="url(#wall)"/>
-  <rect width="1440" height="720" filter="url(#grainV)" opacity=".55"/>
-  <!-- raised wainscot panels behind desk -->
-  <g id="panels" fill="url(#panel)" stroke="#170d07" stroke-width="3">
-    <rect x="470" y="60" width="240" height="330" rx="4"/><rect x="730" y="60" width="240" height="330" rx="4"/>
-    <rect x="470" y="410" width="240" height="160" rx="4"/><rect x="730" y="410" width="240" height="160" rx="4"/>
+
+  <!-- back wall: panelled centre, bookcases either side -->
+  <rect width="1440" height="800" fill="url(#wall)"/>
+  <g id="grooves"></g>
+  <g id="cases"></g>
+
+  <!-- nameplate -->
+  <rect x="466" y="70" width="520" height="118" rx="6" fill="#000" opacity=".55" filter="url(#soft)"/>
+  <rect x="460" y="60" width="520" height="118" rx="6" fill="url(#brassP)" stroke="#5e3f14" stroke-width="1.5"/>
+  <rect x="470" y="70" width="500" height="98" rx="3" fill="none" stroke="#6f4f1d" stroke-opacity=".6"/>
+  <rect x="471" y="71" width="498" height="96" rx="3" fill="none" stroke="#fff3c9" stroke-opacity=".35"/>
+  <circle cx="480" cy="119" r="5" fill="url(#brass)" stroke="#5e3f14"/><circle cx="960" cy="119" r="5" fill="url(#brass)" stroke="#5e3f14"/>
+  <g font-family="'IM Fell English',Georgia,serif" text-anchor="middle">
+    <text x="720" y="133.5" font-size="58" fill="#fff0c4" opacity=".55">Find the Oxygen</text>
+    <text x="720" y="132" font-size="58" fill="#2b1a0c">Find the Oxygen</text>
+    <text x="720" y="158" font-size="16.5" font-style="italic" font-family="Spectral,Georgia,serif" fill="#3a2410">Essays on work, money, family and getting your head above water.</text>
   </g>
-  <use href="#panels" filter="url(#grainV)" opacity=".6"/>
-  <g fill="none" stroke-width="3">
-    <path d="M488 372V78h204M748 372V78h204M488 552V428h204M748 552V428h204" stroke="#000" opacity=".45"/>
-    <path d="M692 78v294H488M952 78v294H748M692 428v124H488M952 428v124H748" stroke="#c98a5a" opacity=".12"/>
-  </g>
-  <!-- bookcases -->
-  <g id="cases" stroke="#0f0805" stroke-width="6" fill="url(#case)">
-    <rect x="20" y="20" width="430" height="620"/><rect x="990" y="20" width="430" height="620"/>
-  </g>
-  <use href="#cases" filter="url(#grainV)" opacity=".6"/>
-  <g id="shelves"></g>
-  <g id="books"></g>
-  <use href="#books" filter="url(#leather)" opacity=".45"/>
-  <g id="cylg"></g>
-  <g id="bayg"></g>
-  <rect width="1440" height="720" fill="url(#glow)"/>
+
+  <!-- wingback chair -->
+  <ellipse cx="720" cy="560" rx="260" ry="40" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <path d="M566 336 C530 334 504 356 498 398 C494 430 498 458 510 478 L566 478Z" fill="url(#wingL)"/>
+  <path d="M874 336 C910 334 936 356 942 398 C946 430 942 458 930 478 L874 478Z" fill="url(#wingR)"/>
+  <path id="cb" d="M566 570 L566 322 Q566 238 720 228 Q874 238 874 322 L874 570Z" fill="url(#hide)"/>
+  <path d="M594 570 L594 326 Q594 266 720 258 Q846 266 846 326 L846 570Z" fill="url(#hideIn)"/>
+  <g clip-path="url(#backIn)"><g id="tufts"></g></g>
+  <path d="M594 570 L594 326 Q594 266 720 258 Q846 266 846 326 L846 570Z" fill="url(#lowShade)"/>
+  <path d="M596 326 Q596 268 720 260 Q844 268 844 326" fill="none" stroke="#ffcfb0" stroke-opacity=".14" stroke-width="2"/>
+  <!-- rolled arms -->
+  <path d="M470 570 V500 C470 476 490 464 514 464 C540 464 560 480 560 504 V570Z" fill="url(#wingL)"/>
+  <path d="M970 570 V500 C970 476 950 464 926 464 C900 464 880 480 880 504 V570Z" fill="url(#wingR)"/>
+  <ellipse cx="512" cy="500" rx="32" ry="22" fill="#5a1912" stroke="#260604" stroke-width="2"/><path d="M490 492 Q500 482 516 481" fill="none" stroke="#ffcfb0" stroke-opacity=".2" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="928" cy="500" rx="32" ry="22" fill="#4a140e" stroke="#200503" stroke-width="2"/><path d="M910 484 Q922 480 936 482" fill="none" stroke="#ffcfb0" stroke-opacity=".12" stroke-width="2.5" stroke-linecap="round"/>
+  <g id="nails"></g>
+
+  <rect width="1440" height="800" fill="url(#glow)"/>
+
   <!-- desk -->
-  <rect id="desktop" x="-10" y="590" width="1460" height="140" fill="url(#desk)"/>
-  <use href="#desktop" filter="url(#grainH)" opacity=".7"/>
-  <rect x="-10" y="588" width="1460" height="4" fill="#8a4630" opacity=".6"/>
-  <rect x="-10" y="592" width="1460" height="140" fill="url(#pool)"/>
-  <!-- book stack on desk -->
-  <g>
-    <rect x="640" y="556" width="150" height="16" rx="2" fill="#4a1714"/><rect x="644" y="558" width="142" height="2" fill="#c49a52" opacity=".6"/>
-    <rect x="650" y="540" width="132" height="16" rx="2" fill="#26301f"/><rect x="654" y="547" width="124" height="2" fill="#c49a52" opacity=".5"/>
-    <rect x="636" y="572" width="160" height="18" rx="2" fill="#5a3218"/><rect x="640" y="579" width="152" height="2" fill="#c49a52" opacity=".5"/>
-  </g>
+  <path d="M352 548 H1088 L1126 602 H314Z" fill="url(#deskTop)"/>
+  <path d="M352 548 H1088" stroke="#7a4430" stroke-width="2" opacity=".6"/>
+  <path d="M420 555 H1020 L1042 594 H398Z" fill="url(#inset)" stroke="#0b1510" stroke-width="2"/>
+  <path d="M429 559 H1011 L1029 590 H411Z" fill="none" stroke="#c9a25a" stroke-opacity=".7" stroke-width="1.2"/>
+  <path d="M434 562 H1006 L1022 587 H418Z" fill="none" stroke="#c9a25a" stroke-opacity=".35" stroke-width=".8"/>
+  <rect x="306" y="602" width="828" height="20" fill="#3f1e12" stroke="#120703" stroke-width="2"/>
+  <rect x="306" y="602" width="828" height="3" fill="#a0644a" opacity=".5"/>
+  <rect x="318" y="622" width="804" height="178" fill="url(#deskFront)"/>
+  <rect x="580" y="690" width="280" height="110" fill="#0c0502"/>
+  <rect x="580" y="690" width="280" height="24" fill="#000" opacity=".5"/>
+  <use href="#drawer" x="340" y="634"/><use href="#drawer" x="340" y="690"/><use href="#drawer" x="340" y="746"/>
+  <use href="#drawer" x="900" y="634"/><use href="#drawer" x="900" y="690"/><use href="#drawer" x="900" y="746"/>
+  <use href="#drawer" x="620" y="634"/>
+  <rect width="1440" height="800" fill="url(#pool)"/>
+
+  <!-- leather journal on the blotter -->
+  <path d="M618 566 H708 L714 588 H612Z" fill="#4a1410" stroke="#1e0503"/>
+  <path d="M618 566 H626 L620 588 H612Z" fill="#2c0906"/>
+  <path d="M640 576 H690" stroke="#c9a25a" stroke-opacity=".6"/>
+
   <!-- banker's lamp -->
-  <g>
-    <ellipse cx="540" cy="588" rx="58" ry="8" fill="#000" opacity=".5"/>
-    <rect x="490" y="572" width="100" height="16" rx="6" fill="url(#brassg)"/>
-    <rect x="536" y="470" width="8" height="104" fill="url(#brassg)"/>
-    <path d="M462 474 Q540 404 618 474 Z" fill="url(#shade)" stroke="#0d2219" stroke-width="2"/>
-    <path d="M478 466 Q540 418 602 466" fill="none" stroke="#7fc0a2" stroke-width="2" opacity=".5"/>
-    <ellipse cx="540" cy="476" rx="78" ry="7" fill="#fff0c4" opacity=".75"/>
+  <g transform="translate(470 0)">
+    <ellipse cx="0" cy="584" rx="62" ry="8" fill="#000" opacity=".55"/>
+    <path d="M-52 584 Q-52 568 -36 566 H36 Q52 568 52 584Z" fill="url(#brass)" stroke="#4a3010"/>
+    <rect x="-5" y="472" width="10" height="96" fill="url(#brass)"/>
+    <path d="M-40 482 Q-40 470 -20 472 M40 482 Q40 470 20 472" fill="none" stroke="url(#brass)" stroke-width="5"/>
+    <path d="M-84 478 C-82 452 -50 436 0 434 C50 436 82 452 84 478Z" fill="url(#shade)" stroke="#06170f" stroke-width="2"/>
+    <path d="M-66 462 C-56 448 -30 441 0 440" fill="none" stroke="#bfeed8" stroke-width="3" stroke-opacity=".45" stroke-linecap="round"/>
+    <rect x="-86" y="477" width="172" height="5" rx="2" fill="url(#brass)"/>
+    <ellipse cx="0" cy="484" rx="78" ry="5" fill="#fff4d0" opacity=".9"/>
+    <line x1="34" y1="482" x2="34" y2="510" stroke="#c9a25a" stroke-width="1.5"/><circle cx="34" cy="512" r="3" fill="url(#brass)"/>
   </g>
+
   <!-- ashtray and cigar -->
-  <g>
-    <ellipse cx="900" cy="588" rx="62" ry="9" fill="#000" opacity=".45"/>
-    <ellipse cx="900" cy="578" rx="58" ry="12" fill="#2a2a2e"/><ellipse cx="900" cy="575" rx="46" ry="8" fill="#141416"/>
-    <rect x="852" y="563" width="112" height="13" rx="6" fill="#6b3d1f" transform="rotate(-6 900 570)"/>
-    <rect x="928" y="560" width="14" height="13" fill="#c49a52" transform="rotate(-6 900 570)"/>
-    <circle cx="963" cy="562" r="5" fill="#ff8a3a" opacity=".85"/>
-    <path class="wisp" d="M964 556 C952 520 984 500 968 462 C954 430 980 410 970 380"/>
-    <path class="wisp b" d="M964 556 C978 526 950 498 966 470 C980 444 958 418 972 388"/>
-    <path class="wisp c" d="M964 556 C958 530 974 512 962 486 C952 462 974 440 964 410"/>
+  <g transform="translate(870 0)">
+    <ellipse cx="0" cy="590" rx="48" ry="7" fill="#000" opacity=".5"/>
+    <ellipse cx="0" cy="582" rx="44" ry="10" fill="#2b2b30" stroke="#0e0e10"/><ellipse cx="0" cy="580" rx="34" ry="6" fill="#121214"/>
+    <rect x="-44" y="568" width="86" height="11" rx="5.5" fill="#6b3d1f" transform="rotate(-5 0 574)"/>
+    <rect x="-44" y="569" width="86" height="3" rx="1.5" fill="#a0683a" opacity=".6" transform="rotate(-5 0 574)"/>
+    <rect x="12" y="568" width="10" height="11" fill="#c49a52" transform="rotate(-5 0 574)"/>
+    <circle cx="42" cy="569" r="4.5" fill="#ff8a3a" opacity=".9"/>
+    <path class="wisp" d="M43 563 C31 527 63 507 47 469 C33 437 59 417 49 387"/>
+    <path class="wisp b" d="M43 563 C57 533 29 505 45 477 C59 451 37 425 51 395"/>
+    <path class="wisp c" d="M43 563 C37 537 53 519 41 493 C31 469 53 447 43 417"/>
   </g>
-  <rect width="1440" height="720" fill="url(#vig)"/>
-  <rect width="1440" height="720" filter="url(#film)" opacity=".06" style="mix-blend-mode:overlay"/>
+
+  <!-- desk globe -->
+  <g transform="translate(1000 0)">
+    <ellipse cx="0" cy="592" rx="56" ry="8" fill="#000" opacity=".55"/>
+    <path d="M-42 592 Q-42 576 -26 574 H26 Q42 576 42 592Z" fill="#3a1d10" stroke="#140803"/>
+    <path d="M-30 576 H30" stroke="#8a5434" stroke-opacity=".6"/>
+    <path d="M-7 575 Q-4 552 -10 540 H10 Q4 552 7 575Z" fill="url(#brass)"/>
+    <g transform="translate(0 474) rotate(-23)">
+      <circle r="68" fill="none" stroke="url(#brass)" stroke-width="7"/>
+      <circle r="68" fill="none" stroke="#3a2608" stroke-width="1" stroke-opacity=".6"/>
+      <circle r="58" fill="url(#sea)"/>
+      <g clip-path="url(#ball)" fill="#bda06a" stroke="#6e5530" stroke-width="1">
+        <path d="M-34 -44 C-14 -52 8 -48 14 -34 C18 -24 6 -18 2 -10 C-2 -4 -10 -2 -12 4 C-16 0 -26 -10 -34 -18 C-42 -28 -42 -38 -34 -44Z"/>
+        <path d="M-8 8 C4 6 16 14 14 26 C12 38 2 50 -4 58 C-8 46 -12 34 -14 24 C-14 16 -12 10 -8 8Z"/>
+        <path d="M36 -14 C46 -16 56 -6 60 6 C56 20 46 30 40 26 C34 16 30 0 36 -14Z"/>
+        <path d="M30 -40 C42 -46 58 -36 60 -26 C52 -22 40 -24 32 -30Z"/>
+      </g>
+      <g clip-path="url(#ball)" fill="none" stroke="#e8d6a8" stroke-opacity=".22" stroke-width=".8">
+        <ellipse rx="58" ry="10"/><ellipse cy="-28" rx="51" ry="9"/><ellipse cy="28" rx="51" ry="9"/><ellipse cy="-48" rx="32" ry="6"/><ellipse cy="48" rx="32" ry="6"/>
+        <ellipse rx="20" ry="58"/><ellipse rx="42" ry="58"/><line y1="-58" y2="58"/>
+      </g>
+      <circle r="58" fill="url(#orb)"/>
+      <circle cy="-70" r="4" fill="url(#brass)"/><circle cy="70" r="4" fill="url(#brass)"/>
+    </g>
+  </g>
+
+  <rect width="1440" height="800" fill="url(#vig)"/>
 </svg>
-<div class="plaque">
-  <h1>Find the Oxygen</h1>
-  <p>Essays on work, money, family and getting your head above water.</p>
-</div>
 </header>
 
 <section class="band" id="journal" aria-labelledby="jh">
@@ -256,54 +303,111 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
 $('#yr').textContent = new Date().getFullYear();
 
-// bookshelves: seeded so the shelves look the same on every visit
+// study scene: seeded so it looks the same on every visit
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const spines = ['#5e1d19','#6e2420','#3d1512','#283523','#1f2a36','#4a2a16','#5a3a1c','#2e1a12','#713a22'];
-const shelfY = [170, 320, 470, 620];
-let books = '', shelves = '', cyl = '', bays = '';
 const pick = a => a[Math.floor(rnd() * a.length)];
-for (const x0 of [30, 1000]) {
-  bays += `<rect x="${x0-7}" y="23" width="424" height="40" fill="url(#bayShade)"/>`;
-  for (const y of shelfY) {
-    shelves += `<rect x="${x0-10}" y="${y}" width="430" height="14" fill="#3a2214" stroke="#0f0805" stroke-width="2"/>`
-             + `<rect x="${x0-10}" y="${y}" width="430" height="2" fill="#a0684a" opacity=".25"/>`;
-    bays += `<rect x="${x0-7}" y="${y+14}" width="424" height="40" fill="url(#bayShade)"/>`;
-    if (y === 620) continue;
-    let x = x0 + 6;
-    while (x < x0 + 400) {
-      const w = 13 + Math.round(rnd() * 20), h = 90 + Math.round(rnd() * 46);
-      if (x + w > x0 + 404) break;
-      const c = pick(spines), top = y - h;
-      if (rnd() < .07) { // a leaning book
-        const t = `transform="rotate(-11 ${x} ${y})"`;
-        books += `<rect x="${x}" y="${top+3}" width="${w}" height="${h}" rx="1.5" fill="${c}" ${t}/>`;
-        cyl += `<rect x="${x}" y="${top+3}" width="${w}" height="${h}" fill="url(#cyl)" ${t}/>`;
-        x += w + 20; continue;
-      }
-      if (rnd() < .05 && x + 60 < x0 + 404) { // a short stack lying flat
-        for (let k = 0; k < 3; k++) {
-          const bw = 44 + Math.round(rnd() * 14), bh = 9 + Math.round(rnd() * 4), by = y - (k + 1) * 13;
-          books += `<rect x="${x + k*2}" y="${by}" width="${bw}" height="${bh}" rx="1.5" fill="${pick(spines)}"/>`
-                 + `<rect x="${x + k*2}" y="${by+bh-3}" width="${bw}" height="1.5" fill="#c49a52" opacity=".4"/>`;
+const spines = ['#5e1d19','#6e2420','#3d1512','#283523','#1f2a36','#4a2a16','#5a3a1c','#2e1a12','#713a22','#3a2a1e'];
+
+// panelled centre wall: crisp boards
+let gr = '';
+for (let x = 486; x < 960; x += 52) gr += `<rect x="${x}" y="0" width="1.5" height="800" fill="#000" opacity=".45"/><rect x="${x+1.5}" y="0" width="1" height="800" fill="#c98a5a" opacity=".12"/>`;
+$('#grooves').innerHTML = gr;
+
+// bookcases
+const shelfY = [165, 315, 465];          // shelf boards
+const bayTop = [18, 181, 331, 481];      // top of each bay
+const bayBot = [165, 315, 465, 575];
+let c = '';
+for (const [L, R] of [[0, 462], [978, 1440]]) {
+  c += `<rect x="${L}" y="0" width="${R-L}" height="800" fill="url(#case)"/>`;
+  const mid = (L + R) / 2;
+  const cols = [[L + 16, mid - 8], [mid + 8, R - 16]];
+  for (const [a, b] of cols) {
+    for (let k = 0; k < 4; k++) {
+      const top = bayTop[k], bot = bayBot[k], maxH = bot - top - 8;
+      let x = a + 4;
+      while (x < b - 6) {
+        const w = 13 + Math.round(rnd() * 19), h = Math.round(maxH * (.66 + rnd() * .32));
+        if (x + w > b - 2) break;
+        const col = pick(spines), y0 = bot - h;
+        if (rnd() < .06) { // leaning book
+          const t = `transform="rotate(-11 ${x} ${bot})"`;
+          c += `<rect x="${x}" y="${y0+3}" width="${w}" height="${h}" rx="1.5" fill="${col}" ${t}/><rect x="${x}" y="${y0+3}" width="${w}" height="${h}" fill="url(#cyl)" ${t}/>`;
+          x += w + 20; continue;
         }
-        x += 64; continue;
+        if (rnd() < .05 && x + 62 < b) { // stack lying flat
+          for (let s = 0; s < 3; s++) {
+            const bw = 46 + Math.round(rnd() * 12), bh = 10 + Math.round(rnd() * 3), by = bot - (s + 1) * 13;
+            c += `<rect x="${x + s*2}" y="${by}" width="${bw}" height="${bh}" rx="1.5" fill="${pick(spines)}"/><rect x="${x + s*2}" y="${by}" width="${bw}" height="2" fill="#fff" opacity=".08"/><rect x="${x + s*2}" y="${by+bh-3}" width="${bw}" height="1.2" fill="#d4ab62" opacity=".45"/>`;
+          }
+          x += 66; continue;
+        }
+        c += `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="1.5" fill="${col}"/>`;
+        const g = (.3 + rnd() * .45).toFixed(2);
+        if (rnd() < .85) c += `<rect x="${x}" y="${y0+9}" width="${w}" height="1.6" fill="#d4ab62" opacity="${g}"/><rect x="${x}" y="${y0+13}" width="${w}" height="1" fill="#d4ab62" opacity="${g}"/><rect x="${x}" y="${bot-14}" width="${w}" height="1.6" fill="#d4ab62" opacity="${g}"/>`;
+        if (w > 19 && rnd() < .55) c += `<rect x="${x+3}" y="${y0 + h*.24}" width="${w-6}" height="${Math.round(h*.15)}" fill="#140a06" opacity=".6"/><rect x="${x+5}" y="${y0 + h*.24 + 5}" width="${w-10}" height="1.2" fill="#d4ab62" opacity="${g}"/>`;
+        c += `<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="url(#cyl)"/>`;
+        x += w + (rnd() < .15 ? 3 : 1);
       }
-      books += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="1.5" fill="${c}"/>`;
-      const g = (.2 + rnd() * .45).toFixed(2); // worn gilt
-      if (rnd() < .8) books += `<rect x="${x}" y="${top+10}" width="${w}" height="1.6" fill="#d4ab62" opacity="${g}"/><rect x="${x}" y="${top+14}" width="${w}" height="1" fill="#d4ab62" opacity="${g}"/>`
-                             + `<rect x="${x}" y="${y-16}" width="${w}" height="1.6" fill="#d4ab62" opacity="${g}"/>`;
-      if (w > 19 && rnd() < .55) books += `<rect x="${x+3}" y="${top + h*.24}" width="${w-6}" height="${h*.16}" fill="#140a06" opacity=".55"/>`
-                                         + `<rect x="${x+5}" y="${top + h*.24 + 5}" width="${w-10}" height="1.2" fill="#d4ab62" opacity="${g}"/>`;
-      cyl += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="url(#cyl)"/>`;
-      x += w + (rnd() < .15 ? 3 : 1);
+      c += `<rect x="${a}" y="${top}" width="${b-a}" height="36" fill="url(#bayShade)"/>`;
+    }
+    // cabinet doors under the books
+    const dw = (b - a - 6) / 2;
+    for (const dx of [a, a + dw + 6]) {
+      c += `<rect x="${dx}" y="593" width="${dw}" height="207" fill="#2e180d" stroke="#0f0703" stroke-width="2"/>`
+         + `<rect x="${dx+16}" y="611" width="${dw-32}" height="171" fill="#3a2013" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`
+         + `<path d="M${dx+17} 781 V612 H${dx+dw-17}" fill="none" stroke="#8a5434" stroke-opacity=".35" stroke-width="1.5"/>`
+         + `<circle cx="${dx === a ? dx+dw-10 : dx+10}" cy="660" r="4" fill="url(#brass)"/>`;
     }
   }
+  // shelves, counter, stiles, crown
+  for (const y of shelfY) c += `<rect x="${L}" y="${y}" width="${R-L}" height="16" fill="url(#board)" stroke="#0f0703"/>`;
+  c += `<rect x="${L}" y="575" width="${R-L}" height="18" fill="url(#board)" stroke="#0f0703"/>`
+     + `<rect x="${L}" y="0" width="16" height="800" fill="url(#stile)"/><rect x="${R-16}" y="0" width="16" height="800" fill="url(#stile)"/>`
+     + `<rect x="${mid-8}" y="0" width="16" height="800" fill="url(#stile)"/>`
+     + `<rect x="${L}" y="0" width="${R-L}" height="18" fill="url(#board)"/>`;
 }
-$('#shelves').innerHTML = shelves;
-$('#books').innerHTML = books;
-$('#cylg').innerHTML = cyl;
-$('#bayg').innerHTML = bays;
+$('#cases').innerHTML = c;
+
+// tufted leather: staggered buttons, puffed diamonds, creases
+let t = '';
+const bw = 46, bh = 40;
+for (let j = -1; j < 9; j++) {
+  for (let i = -1; i < 7; i++) {
+    const x = 604 + i * bw + (j % 2 ? bw / 2 : 0), y = 272 + j * bh;
+    t += `<path d="M${x} ${y} L${x + bw/2} ${y + bh} L${x} ${y + 2*bh} L${x - bw/2} ${y + bh}Z" fill="url(#puff)"/>`;
+  }
+}
+for (let j = -1; j < 10; j++) {
+  for (let i = -1; i < 7; i++) {
+    const x = 604 + i * bw + (j % 2 ? bw / 2 : 0), y = 272 + j * bh;
+    t += `<path d="M${x - bw/2} ${y - bh} L${x} ${y} L${x + bw/2} ${y - bh}" fill="none" stroke="#1a0402" stroke-opacity=".6" stroke-width="1.4"/>`
+       + `<circle cx="${x}" cy="${y}" r="3.6" fill="#2a0604"/><circle cx="${x - 1}" cy="${y - 1}" r="1.3" fill="#d08a70" opacity=".5"/>`;
+  }
+}
+$('#tufts').innerHTML = t;
+
+// brass nailhead trim along the chair's back
+const back = document.getElementById('cb');
+let n = '';
+if (back.getTotalLength) {
+  const len = back.getTotalLength();
+  for (let d = 0; d < len; d += 9) {
+    const p = back.getPointAtLength(d);
+    if (p.y > 560) continue;
+    const q = back.getPointAtLength(Math.min(len, d + 1));
+    const dx = q.x - p.x, dy = q.y - p.y, m = Math.hypot(dx, dy) || 1;
+    const nx = p.x - dy / m * 7, ny = p.y + dx / m * 7; // just inside the edge
+    n += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="2.3" fill="#c49a52"/><circle cx="${(nx-.7).toFixed(1)}" cy="${(ny-.7).toFixed(1)}" r=".9" fill="#fff0c0"/>`;
+  }
+}
+$('#nails').innerHTML = n;
+
+// phones: frame the chair, nameplate and desk instead of slicing the full room
+const sv = document.querySelector('.hero svg'), mq = matchMedia('(max-width:600px)');
+const fit = () => sv.setAttribute('viewBox', mq.matches ? '420 0 600 800' : '0 0 1440 800');
+fit(); mq.addEventListener('change', fit);
 
 // journal
 let posts = [];

@@ -191,11 +191,15 @@ footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:1
   <use href="#drawer" x="620" y="634"/>
   <rect width="1440" height="800" fill="url(#pool)"/>
 
-  <!-- leather journal on the blotter -->
-  <path d="M618 566 H708 L714 588 H612Z" fill="#4a1410" stroke="#1e0503"/>
-  <path d="M618 566 H626 L620 588 H612Z" fill="#2c0906"/>
-  <path d="M640 576 H690" stroke="#c9a25a" stroke-opacity=".6"/>
-
+  <!-- leather journal, centred on the blotter -->
+  <ellipse cx="720" cy="590" rx="58" ry="5" fill="#000" opacity=".5"/>
+  <path d="M670 572 H770 V589 H670Z" fill="#3a0d09" stroke="#1a0403"/>
+  <path d="M673 575.5 H767 V586 H673Z" fill="#e4d3ab"/>
+  <path d="M673 578 H767 M673 580.5 H767 M673 583 H767" stroke="#a8946a" stroke-width=".6"/>
+  <path d="M676 554 H764 L770 572 H670Z" fill="#5c1912" stroke="#1a0403"/>
+  <path d="M684 557 H756 L760 569 H680Z" fill="none" stroke="#c9a25a" stroke-opacity=".6"/>
+  <path d="M676 554 H764" stroke="#a04a3a" stroke-opacity=".5"/>
+  <path d="M704 563 H736" stroke="#c9a25a" stroke-opacity=".75" stroke-width="1.5"/>
   <!-- banker's lamp -->
   <g transform="translate(470 0)">
     <ellipse cx="0" cy="584" rx="62" ry="8" fill="#000" opacity=".55"/>
@@ -307,29 +311,33 @@ for (const [L, R] of [[0, 462], [978, 1440]]) {
   for (const [a, b] of cols) {
     for (let k = 0; k < 4; k++) {
       const top = bayTop[k], bot = bayBot[k], maxH = bot - top - 8;
-      let x = a + 4;
+      let x = a + 4, prevH = 0; // prevH: height of the upright book to the left
       while (x < b - 6) {
         const w = 13 + Math.round(rnd() * 19), h = Math.round(maxH * (.66 + rnd() * .32));
         if (x + w > b - 2) break;
         const col = pick(spines), y0 = bot - h;
-        if (rnd() < .06) { // leaning book
-          const t = `transform="rotate(-11 ${x} ${bot})"`;
-          c += `<rect x="${x}" y="${y0+3}" width="${w}" height="${h}" rx="1.5" fill="${col}" ${t}/><rect x="${x}" y="${y0+3}" width="${w}" height="${h}" fill="url(#cyl)" ${t}/>`;
-          x += w + 20; continue;
+        // leaning book: rests on its bottom-left corner, top edge touching the book to its left
+        const th = 12 * Math.PI / 180, gap = prevH * Math.tan(th), lh = Math.min(maxH, Math.round(prevH / Math.cos(th) + 6 + rnd() * 10));
+        if (prevH > 40 && rnd() < .07 && x + gap + w + 8 < b && lh * Math.cos(th) < maxH) {
+          const px = x - 1 + gap, t = `transform="rotate(-12 ${px.toFixed(1)} ${bot})"`;
+          c += `<rect x="${px.toFixed(1)}" y="${bot - lh}" width="${w}" height="${lh}" rx="1.5" fill="${col}" ${t}/><rect x="${px.toFixed(1)}" y="${bot-lh+9}" width="${w}" height="1.6" fill="#d4ab62" opacity=".45" ${t}/><rect x="${px.toFixed(1)}" y="${bot - lh}" width="${w}" height="${lh}" fill="url(#cyl)" ${t}/>`;
+          x = px + w * Math.cos(th) + 3; prevH = 0; continue;
         }
-        if (rnd() < .05 && x + 62 < b) { // stack lying flat
+        if (rnd() < .05 && x + 66 < b) { // stack lying flat, each book sitting on the one below
+          let by = bot;
           for (let s = 0; s < 3; s++) {
-            const bw = 46 + Math.round(rnd() * 12), bh = 10 + Math.round(rnd() * 3), by = bot - (s + 1) * 13;
-            c += `<rect x="${x + s*2}" y="${by}" width="${bw}" height="${bh}" rx="1.5" fill="${pick(spines)}"/><rect x="${x + s*2}" y="${by}" width="${bw}" height="2" fill="#fff" opacity=".08"/><rect x="${x + s*2}" y="${by+bh-3}" width="${bw}" height="1.2" fill="#d4ab62" opacity=".45"/>`;
+            const bw = 58 - s * 4 - Math.round(rnd() * 4), bh = 10 + Math.round(rnd() * 3);
+            by -= bh;
+            c += `<rect x="${x + 2 + s*2}" y="${by}" width="${bw}" height="${bh}" rx="1" fill="${pick(spines)}" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><rect x="${x + 2 + s*2}" y="${by}" width="${bw}" height="1.5" fill="#fff" opacity=".1"/><rect x="${x + 2 + s*2}" y="${by+bh-3}" width="${bw}" height="1.2" fill="#d4ab62" opacity=".45"/>`;
           }
-          x += 66; continue;
+          x += 66; prevH = 0; continue;
         }
         c += `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="1.5" fill="${col}"/>`;
         const g = (.3 + rnd() * .45).toFixed(2);
         if (rnd() < .85) c += `<rect x="${x}" y="${y0+9}" width="${w}" height="1.6" fill="#d4ab62" opacity="${g}"/><rect x="${x}" y="${y0+13}" width="${w}" height="1" fill="#d4ab62" opacity="${g}"/><rect x="${x}" y="${bot-14}" width="${w}" height="1.6" fill="#d4ab62" opacity="${g}"/>`;
         if (w > 19 && rnd() < .55) c += `<rect x="${x+3}" y="${y0 + h*.24}" width="${w-6}" height="${Math.round(h*.15)}" fill="#140a06" opacity=".6"/><rect x="${x+5}" y="${y0 + h*.24 + 5}" width="${w-10}" height="1.2" fill="#d4ab62" opacity="${g}"/>`;
         c += `<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="url(#cyl)"/>`;
-        x += w + (rnd() < .15 ? 3 : 1);
+        x += w + (rnd() < .15 ? 3 : 1); prevH = h;
       }
       c += `<rect x="${a}" y="${top}" width="${b-a}" height="36" fill="url(#bayShade)"/>`;
     }

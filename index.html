@@ -11,7 +11,7 @@
 <style>
 /* VOICE: quiet, unhurried, a mentor's study after dark.
    IDEA: an old man's study — wingback leather chair, partners desk, walls of books, a brass nameplate.
-   PICTURE: full-bleed study scene; tufted chair behind the desk, banker's lamp, globe, cigar smoke rising.
+   PICTURE: full-bleed study scene; tufted chair behind the desk, banker's lamp and globe on the desk.
    COLOUR and TYPE: walnut, oxblood, brass, parchment for reading. IM Fell English + Spectral.
    LAYOUT: scene with brass plaque, then the journal as a ledger with hanging dates, then about. */
 :root{color-scheme:dark;
@@ -35,7 +35,7 @@ nav ul a{color:var(--smoke);text-decoration:none;font-size:16px;padding:10px 0;d
 nav ul a:hover{color:var(--brass2)}
 
 /* hero */
-.hero{position:relative;height:clamp(480px,82vh,820px);overflow:hidden;border-bottom:6px solid #120a05}
+.hero{position:relative;height:clamp(480px,86vh,900px);overflow:hidden;border-bottom:6px solid #120a05}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -80,11 +80,7 @@ nav ul a:hover{color:var(--brass2)}
 
 footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:14px;border-top:1px solid var(--rule)}
 
-/* smoke: the one motion */
-.wisp{fill:none;stroke:rgba(225,215,200,.55);stroke-width:3;stroke-linecap:round;filter:url(#blur);opacity:0;animation:rise 9s ease-in infinite}
-.wisp.b{animation-delay:3s}.wisp.c{animation-delay:6s}
-@keyframes rise{0%{opacity:0;transform:translateY(10px)}20%{opacity:.8}100%{opacity:0;transform:translateY(-120px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wisp{animation:none;opacity:.45}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:600px){
   .entry{grid-template-columns:1fr}.entry time{padding-top:0}
@@ -152,15 +148,15 @@ footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:1
   <g id="cases"></g>
 
   <!-- nameplate -->
-  <rect x="466" y="70" width="520" height="118" rx="6" fill="#000" opacity=".55" filter="url(#soft)"/>
-  <rect x="460" y="60" width="520" height="118" rx="6" fill="url(#brassP)" stroke="#5e3f14" stroke-width="1.5"/>
-  <rect x="470" y="70" width="500" height="98" rx="3" fill="none" stroke="#6f4f1d" stroke-opacity=".6"/>
-  <rect x="471" y="71" width="498" height="96" rx="3" fill="none" stroke="#fff3c9" stroke-opacity=".35"/>
-  <circle cx="480" cy="119" r="5" fill="url(#brass)" stroke="#5e3f14"/><circle cx="960" cy="119" r="5" fill="url(#brass)" stroke="#5e3f14"/>
+  <rect x="466" y="96" width="520" height="118" rx="6" fill="#000" opacity=".55" filter="url(#soft)"/>
+  <rect x="460" y="86" width="520" height="118" rx="6" fill="url(#brassP)" stroke="#5e3f14" stroke-width="1.5"/>
+  <rect x="470" y="96" width="500" height="98" rx="3" fill="none" stroke="#6f4f1d" stroke-opacity=".6"/>
+  <rect x="471" y="97" width="498" height="96" rx="3" fill="none" stroke="#fff3c9" stroke-opacity=".35"/>
+  <circle cx="480" cy="145" r="5" fill="url(#brass)" stroke="#5e3f14"/><circle cx="960" cy="145" r="5" fill="url(#brass)" stroke="#5e3f14"/>
   <g font-family="'IM Fell English',Georgia,serif" text-anchor="middle">
-    <text x="720" y="133.5" font-size="58" fill="#fff0c4" opacity=".55">Find the Oxygen</text>
-    <text x="720" y="132" font-size="58" fill="#2b1a0c">Find the Oxygen</text>
-    <text x="720" y="158" font-size="16.5" font-style="italic" font-family="Spectral,Georgia,serif" fill="#3a2410">Essays on work, money, family and getting your head above water.</text>
+    <text x="720" y="159.5" font-size="58" fill="#fff0c4" opacity=".55">Find the Oxygen</text>
+    <text x="720" y="158" font-size="58" fill="#2b1a0c">Find the Oxygen</text>
+    <text x="720" y="184" font-size="16.5" font-style="italic" font-family="Spectral,Georgia,serif" fill="#3a2410">Essays on work, money, family and getting your head above water.</text>
   </g>
 
   <!-- wingback chair -->
@@ -175,8 +171,6 @@ footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:1
   <!-- rolled arms -->
   <path d="M470 570 V500 C470 476 490 464 514 464 C540 464 560 480 560 504 V570Z" fill="url(#wingL)"/>
   <path d="M970 570 V500 C970 476 950 464 926 464 C900 464 880 480 880 504 V570Z" fill="url(#wingR)"/>
-  <ellipse cx="512" cy="500" rx="32" ry="22" fill="#5a1912" stroke="#260604" stroke-width="2"/><path d="M490 492 Q500 482 516 481" fill="none" stroke="#ffcfb0" stroke-opacity=".2" stroke-width="2.5" stroke-linecap="round"/>
-  <ellipse cx="928" cy="500" rx="32" ry="22" fill="#4a140e" stroke="#200503" stroke-width="2"/><path d="M910 484 Q922 480 936 482" fill="none" stroke="#ffcfb0" stroke-opacity=".12" stroke-width="2.5" stroke-linecap="round"/>
   <g id="nails"></g>
 
   <rect width="1440" height="800" fill="url(#glow)"/>
@@ -213,19 +207,6 @@ footer{padding:32px max(5vw,16px);text-align:center;color:var(--dim);font-size:1
     <rect x="-86" y="477" width="172" height="5" rx="2" fill="url(#brass)"/>
     <ellipse cx="0" cy="484" rx="78" ry="5" fill="#fff4d0" opacity=".9"/>
     <line x1="34" y1="482" x2="34" y2="510" stroke="#c9a25a" stroke-width="1.5"/><circle cx="34" cy="512" r="3" fill="url(#brass)"/>
-  </g>
-
-  <!-- ashtray and cigar -->
-  <g transform="translate(870 0)">
-    <ellipse cx="0" cy="590" rx="48" ry="7" fill="#000" opacity=".5"/>
-    <ellipse cx="0" cy="582" rx="44" ry="10" fill="#2b2b30" stroke="#0e0e10"/><ellipse cx="0" cy="580" rx="34" ry="6" fill="#121214"/>
-    <rect x="-44" y="568" width="86" height="11" rx="5.5" fill="#6b3d1f" transform="rotate(-5 0 574)"/>
-    <rect x="-44" y="569" width="86" height="3" rx="1.5" fill="#a0683a" opacity=".6" transform="rotate(-5 0 574)"/>
-    <rect x="12" y="568" width="10" height="11" fill="#c49a52" transform="rotate(-5 0 574)"/>
-    <circle cx="42" cy="569" r="4.5" fill="#ff8a3a" opacity=".9"/>
-    <path class="wisp" d="M43 563 C31 527 63 507 47 469 C33 437 59 417 49 387"/>
-    <path class="wisp b" d="M43 563 C57 533 29 505 45 477 C59 451 37 425 51 395"/>
-    <path class="wisp c" d="M43 563 C37 537 53 519 41 493 C31 469 53 447 43 417"/>
   </g>
 
   <!-- desk globe -->
@@ -406,8 +387,13 @@ $('#nails').innerHTML = n;
 
 // phones: frame the chair, nameplate and desk instead of slicing the full room
 const sv = document.querySelector('.hero svg'), mq = matchMedia('(max-width:600px)');
-const fit = () => sv.setAttribute('viewBox', mq.matches ? '420 0 600 800' : '0 0 1440 800');
-fit(); mq.addEventListener('change', fit);
+// wide screens: crop mostly from the bottom (drawers) so the nameplate always shows
+const fit = () => {
+  if (mq.matches) return sv.setAttribute('viewBox', '420 0 600 800');
+  const w = sv.clientWidth, h = sv.clientHeight, visH = h / (w / 1440);
+  sv.setAttribute('viewBox', visH < 800 ? `0 ${((800 - visH) * .2).toFixed(1)} 1440 ${visH.toFixed(1)}` : '0 0 1440 800');
+};
+fit(); new ResizeObserver(fit).observe(sv);
 
 // journal
 let posts = [];
